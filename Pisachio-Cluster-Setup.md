@@ -18,11 +18,11 @@ When set up the cluster for the first time, we need to run format_cluster.sh com
 
 Here is the usage format of this command:
 
-format_cluster.sh format [comma separated cluster host list] [number of partitions] [number of replicas] [optional kafka zookeeper path]
+`format_cluster.sh format [comma separated cluster host list] [number of partitions] [number of replicas] [optional kafka zookeeper path]`
 
 format_cluster.sh also requires the zookeeper and kafka info to be presented in the configuration file. This command can be ran from any server of this cluster.
 
 The host list, number of partitions and replicas are one-time setting. They can't be changed later after the cluster format. After format you can use "format_cluster.sh info" to get the configuration info used in the format.
 
 6. Start the cluster
-Last step is to run "start_server.sh" from all the servers to start the cluster. 
+Last step is to run `"start_server.sh"` from all the servers to start the cluster. 
