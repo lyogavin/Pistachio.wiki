@@ -1,4 +1,4 @@
-## Create a Pistachio Cluster
+## Set up a Pistachio Cluster
 As demonstrated in the below chart, Pistachio cluster is composed of a Zookeeper cluster, a Kafka cluster and a cluster of Pistachio servers. Zookeeper cluster manages the meta data, coordinate the distributed status like leader election. Kafka runs as the WAL service. Pistachio servers actually handle the data read and write, persist the data in local storage engine.
 So setting up a Pistachio cluster needs to set up each components.
 
@@ -14,7 +14,15 @@ Download the source code and build the binary by "mvn package" or download the p
 4. Copy the whole directory to all the servers in the cluster.
 
 5. Format the cluster
-When set up the cluster for the first time, we need to run format cluster command.
+When set up the cluster for the first time, we need to run format_cluster.sh command to format the cluster. It'll decide the partition allocations and set up the meta data in Kafka and Helix.
 
-Start the cluster
-In bin directory there are 
+Here is the usage format of this command:
+
+format_cluster.sh format [comma separated cluster host list] [number of partitions] [number of replicas] [optional kafka zookeeper path]
+
+format_cluster.sh also requires the zookeeper and kafka info to be presented in the configuration file. This command can be ran from any server of this cluster.
+
+The host list, number of partitions and replicas are one-time setting. They can't be changed later after the cluster format. After format you can use "format_cluster.sh info" to get the configuration info used in the format.
+
+6. Start the cluster
+Last step is to run "start_server.sh" from all the servers to start the cluster. 
