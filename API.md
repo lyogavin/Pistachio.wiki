@@ -8,3 +8,6 @@ client.store(234, "xyz".getBytes());
 byte[] clientValue = client.lookup(id);
 ```
 
+Javadoc:
+
+http://lyogavin.github.io/Pistachio/apidocs/
