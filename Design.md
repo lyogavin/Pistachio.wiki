@@ -1,9 +1,9 @@
-# Architecture
+## Architecture
 
 
 
-# Use Kafka as WAL(write ahead log)
+## Use Kafka as WAL(write ahead log)
 
-# Local cache for read after write consistency
+## Local cache for read after write consistency
 
-# User Helix for partition management
+## User Helix for partition management
