@@ -30,5 +30,6 @@ Introducing another copy of the data always comes with the challenges to ensure 
 
 Helix is employed to manage the partition, do the leader election for each partition. 
 
-## Network protocol
+## Network protocol/Threading model
 
+Netty is employed to implement event driven high performance high concurrency network communication layer. Pistachio client automatically makes sure there's only one connection to each server. The protocol is a multiplexing concurrent protocol. Different from normal HTTP or Thrift RPC model, which are request-response model, the next reqeust can't be sent until the previous response is received. In our protocol the client can reuse the same connection to send a bunch of requests and receive the responses asynchronously.
