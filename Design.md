@@ -12,6 +12,8 @@ Kafka is used as a WAL. We normally enable replication in Kafka to make sure fau
 
 When the server is recovered from a failure, or restarted, it firstly fetch the last offset, then replay the messages from that offset. Their can be a duplicated messages as we don't persist the partition offset for every writes. So the offset in each key value can be used to dedup. With this kind of client side offset persistence "exact once" messaging semantics can be achieved.
 
+Because Pistachio can achieve very good throughput, network bandwidth can easily become the bottleneck. In network bound use cases (like distributed word2vec) Kafka and Pistachio can be deployed in the same set of servers. Pistachio supervisor will 
+
 ## Leader re-election in master failures
 
 When a server is down, the failure will be detected by Zookeeper. The slave server of this partition will notice this and try to become master. Before the slave can serve this partition as master, it needs to firstly make sure it catches up to the latest offset in Kafka for this topic. This way we can make sure consistency.  
