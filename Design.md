@@ -14,6 +14,14 @@ When the server is recovered from a failure, or restarted, it firstly fetch the 
 
 ## Leader re-election in master failures
 
-## Local cache for read after write consistency
+When a server is down, the failure will be detected by Zookeeper. The slave server of this partition will notice this and try to become master. Before the slave can serve this partition as master, it needs to firstly make sure it catches up to the latest offset in Kafka for this topic. This way we can make sure consistency.  
 
-## User Helix for partition management
+## Local in-memory cache for read after write consistency
+
+Without the local in mem cache the system can achieve eventual consistency but not in the scenario where the client needs to read the data right after writes the data. In order to support read after write consistency, 1, we ensure all the reads and writes go to master, 2, in mem cache is introduced in master node.
+
+Introducing another copy of the data always comes with the challenges to ensure it's consistent with the other copy. The way we ensure this is we guarantee when the data is already in the local storage, we remove the copy from the in-memory cache. There can be tricky race conditions. The updates to the same key may happen when we update the in-memory cache and local storage at the same time. So each update will be assigned a unique sequence id before sending to Kafka. Then when when this updates are fetched from Kafka, the sequence id will be validated in the local in-memory cache. Cache value will be deleted only when the sequence id is the same.
+
+## Use Helix for partition management
+
+Helix is employed to manage the partition, do the leader election for each partition. 
