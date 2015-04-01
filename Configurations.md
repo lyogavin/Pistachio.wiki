@@ -4,7 +4,7 @@ There are mainly 3 configuration files located at "config" directory.
 pistachio.properties is the config file for all the main configurations of pitachio. We use Apache Common Config(http://commons.apache.org/proper/commons-configuration/) as the implementation library, reference apache common config document for the detailed schema and usage.
 
 | Configuration Item | Default Value | Description |
-| ------------- | ------------- |-------------|
+| ---------- | ---------- |-----------------|
 |StorageEngine.Path | /home/y/var/pistachiostore/store | Path of the physical directory of data|
 |StorageEngine.KC.RecordsPerPartition | 2000000 | Number of max records per partition |
 |StorageEngine.KC.MemoryPerServer|640000000|Memory assigned for each partition in byes|
