@@ -8,6 +8,7 @@ pistachio.properties is the config file for all the main configurations of pitac
 |StorageEngine.Path | /home/y/var/pistachiostore/store | Path of the physical directory of data|
 |StorageEngine.KC.RecordsPerPartition | 2000000 | Number of max records per partition |
 |StorageEngine.KC.MemoryPerServer|640000000|Memory assigned for each partition in byes|
+|LocalStoreEngine|KC|KC for KyotoCabinat, RocksDB or InMem|
 |Pistachio.offsetGapThreadHold|3000|If behind this offset in WAL, partition blocks the next write requests to catch up|
 |Pistachio.ZooKeeper.Server|localhost:2181|Zookeeper connection String|
 |Profile.Kafka.TopicPrefix|PistachiosPartition.|Kafka topic prefix|
