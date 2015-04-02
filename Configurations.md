@@ -15,6 +15,9 @@ pistachio.properties is the config file for all the main configurations of pitac
 |Kafka.Broker|localhost:4443|Kafka broker list|
 |kafka.soTimeout|30000|Kafka time out|
 |kafka.bufferSize|65536|Kafka buffer size|
+|data.interpreter||Implementation of com.yahoo.ads.pb.PistachioDataInterpreter to customize the logging of key and value|
+|pistachio.partitioner||Implementation of com.yahoo.ads.pb.Partitioner to customize the partitioner|
+
 
 ### log4j.xml
 Log4j config for server application.
