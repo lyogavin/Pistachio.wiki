@@ -6,7 +6,7 @@ Pistachio is a distributed key value store system. Data can be replicated with n
 
 ### Proven in massive scale production 
 
-Pistachio is being used as the user profile storage for massive scale ad serving products in Yahoo. 10+ billions of user profiles are being stored with ~2 million reads QPS, 0.8GB/s read throughput and ~0.5 million writes QPS 0.3GB/s write throughput. It guarantees strong consistency and fault-tolerance. We have hundreds of servers in 8 data centers all over the globe.
+Pistachio is being used as the user profile storage for massive scale ad serving products in Yahoo. 10+ billions of user profiles are being stored with ~2 million reads QPS, 0.8GB/s read throughput and ~0.5 million writes QPS 0.3GB/s, write throughput. Average latency is under 1ms. It guarantees strong consistency and fault-tolerance. We have hundreds of servers in 8 data centers all over the globe.
 
 ### Re-invent the storage system for big data cloud compute
 
