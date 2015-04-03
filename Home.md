@@ -2,7 +2,7 @@ Pistachio
 ==========
 ### Low latency, Strong consistency, Fault tolerant
 
-Pistachio is a distributed key value store system. Data can be replicated with n replicas with strong consistency gurantees. Up to (n-1) failures can be tolerated.
+Pistachio is a distributed key value store system. Data can be replicated with n replicas with strong consistency guarantees. Up to (n-1) failures can be tolerated. 
 
 ### Proven in massive scale production 
 
