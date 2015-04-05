@@ -21,7 +21,8 @@ pistachio.properties is the config file for all the main configurations of pitac
 |Pistachio.StoreCallback.JarPath||Copy the jar of the store callback to all the servers, and specify the path here|Client|
 |Pistachio.StoreCallback.ClassName||the class name for the store callback|Client|
 |pistachio.partitioner||Implementation of com.yahoo.ads.pb.Partitioner to customize the partitioner|Client|
-
+|IgnoreHistoryWhenNoOffsetFoundInStore|false|When there's no offset in DB, mostly in new db, if consume from the latest offset in kafka or the earlist|Server|
+|Pistachio.DoNothing|false|If direct respond without doing anything for all the incoming requests to test throughput|Server|
 
 ### log4j.xml
 Log4j config for server application.
